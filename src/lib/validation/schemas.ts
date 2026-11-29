@@ -27,7 +27,7 @@ export const contactSchema = z.object({
 
 // --- Booking checkout ---
 export const checkoutSchema = contactSchema.extend({
-  sessionId: z.string().uuid("Invalid session"),
+  sessionId: z.string().min(1, "Invalid session"),
   quantity: z
     .number()
     .int("Quantity must be a whole number")
@@ -124,7 +124,7 @@ export const sessionSchema = z.object({
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
-export type CheckoutInput = z.infer<typeof checkoutSchema>;
+export type CheckoutInput = z.input<typeof checkoutSchema>;
 export type EnquiryInput = z.input<typeof enquirySchema>;
 export type ExperienceInput = z.infer<typeof experienceSchema>;
 export type SessionInput = z.infer<typeof sessionSchema>;
