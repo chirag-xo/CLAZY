@@ -1,26 +1,76 @@
+/**
+ * Clazy Design Tokens
+ * Brand colours, typography, and spacing as CSS custom properties.
+ * Keep all brand values configurable through these tokens.
+ */
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* === Design Tokens === */
+@theme {
+  /* Brand colours */
+  --color-cream: #FFF9F1;
+  --color-warm-beige: #F2E7D9;
+  --color-terracotta: #B96C50;
+  --color-pastel-pink: #F4CCD2;
+  --color-butter-yellow: #F5E3A2;
+  --color-sage-green: #BBCBB2;
+  --color-dark-brown: #3D302B;
+
+  /* Semantic aliases */
+  --color-brand-primary: #B96C50;
+  --color-brand-secondary: #F4CCD2;
+  --color-brand-accent: #F5E3A2;
+  --color-brand-surface: #FFF9F1;
+  --color-brand-muted: #F2E7D9;
+  --color-brand-text: #3D302B;
+  --color-brand-text-muted: #7A6A60;
+
+  /* Status colours */
+  --color-status-available: #BBCBB2;
+  --color-status-filling-fast: #F5E3A2;
+  --color-status-sold-out: #E8A0A0;
+  --color-status-success: #4CAF50;
+  --color-status-error: #E53935;
+  --color-status-warning: #F5A623;
+  --color-status-info: #2196F3;
+
+  /* Border radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Font families */
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-handwritten: "Caveat", cursive;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* === Base Styles === */
+@layer base {
+  * {
+    @apply border-warm-beige;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply bg-cream text-dark-brown antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* === Utility overrides === */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-handwritten {
+    font-family: var(--font-handwritten);
+  }
 }
