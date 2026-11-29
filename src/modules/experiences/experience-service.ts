@@ -8,6 +8,7 @@ export interface ExperienceListItem {
   shortDescription: string;
   posterUrl: string | null;
   categoryName: string;
+  nextSessionId: string | null;
   nextSessionDate: string | null;
   nextSessionTime: string | null;
   venueName: string | null;
@@ -342,6 +343,7 @@ export async function getPublishedExperiences(filters?: {
         shortDescription: exp.short_description,
         posterUrl: exp.poster_url,
         categoryName: exp.categories?.name || "Workshop",
+        nextSessionId: firstSession.id,
         nextSessionDate: firstSession.session_date,
         nextSessionTime: firstSession.start_time,
         venueName: venue?.name || "TBA",
@@ -637,6 +639,7 @@ function getFallbackExperienceList(cityFilter?: string): ExperienceListItem[] {
       shortDescription: e.shortDescription,
       posterUrl: e.posterUrl,
       categoryName: e.categoryName,
+      nextSessionId: firstSession?.id ?? null,
       nextSessionDate: firstSession?.date ?? null,
       nextSessionTime: firstSession?.startTime ?? null,
       venueName: firstSession?.venue.name ?? "TBA",

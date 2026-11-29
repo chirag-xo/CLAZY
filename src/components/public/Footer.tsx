@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { BRAND_NAME, BRAND_TAGLINE } from "@/config/constants";
 import { Phone, MapPin, Heart } from "lucide-react";
 
@@ -28,10 +29,16 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4 lg:gap-12">
           {/* Brand Info */}
           <div className="md:col-span-2">
-            <span className="font-display text-3xl font-bold tracking-tight text-dark-brown">
-              {BRAND_NAME}
-            </span>
-            <p className="mt-2 font-handwritten text-xl text-terracotta">
+            <Link href="/" className="inline-block">
+              <Image
+                src="/clazy-logo.png"
+                alt={BRAND_NAME}
+                width={130}
+                height={40}
+                className="h-9 w-auto object-contain mb-3"
+              />
+            </Link>
+            <p className="font-handwritten text-xl text-terracotta">
               {BRAND_TAGLINE}
             </p>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-brand-text-muted">

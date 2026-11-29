@@ -88,17 +88,19 @@ export function WorkshopCard({ workshop }: WorkshopCardProps) {
             </span>
           </div>
 
-          <Link
-            href={`/experiences/${workshop.slug}`}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all ${
-              isSoldOut
-                ? "bg-warm-beige text-brand-text-muted cursor-not-allowed"
-                : "bg-terracotta text-white hover:bg-terracotta/90 shadow-sm"
-            }`}
-          >
-            {isSoldOut ? "Sold Out" : "Book Spot"}
-            {!isSoldOut && <ArrowRight className="h-3.5 w-3.5" />}
-          </Link>
+          {isSoldOut ? (
+            <span className="inline-flex items-center rounded-full bg-warm-beige px-4 py-2 text-xs font-semibold text-brand-text-muted cursor-not-allowed">
+              Sold Out
+            </span>
+          ) : (
+            <Link
+              href={workshop.nextSessionId ? `/checkout/${workshop.nextSessionId}` : `/experiences/${workshop.slug}`}
+              className="inline-flex items-center gap-1.5 rounded-full bg-terracotta px-4 py-2 text-xs font-semibold tracking-wide text-white shadow-sm transition-all hover:bg-terracotta/90 hover:shadow"
+            >
+              Book Now
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
         </div>
       </div>
     </article>

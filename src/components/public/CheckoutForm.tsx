@@ -216,6 +216,25 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
             <ShieldCheck className="h-7 w-7 text-terracotta shrink-0" />
           </div>
 
+          {/* Mobile-only Workshop Info Banner */}
+          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-warm-beige bg-cream/50 p-3 lg:hidden">
+            {experience.posterUrl && (
+              <img
+                src={experience.posterUrl}
+                alt={experience.title}
+                className="h-12 w-12 rounded-xl object-cover shrink-0"
+              />
+            )}
+            <div className="min-w-0 flex-1">
+              <h3 className="font-display text-sm font-bold text-dark-brown truncate">
+                {experience.title}
+              </h3>
+              <p className="text-xs text-brand-text-muted truncate">
+                {session.venue.name}, {session.venue.city} • {new Date(session.date).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}
+              </p>
+            </div>
+          </div>
+
           {errorMessage && (
             <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-[#F1948A] bg-[#FADBD8]/40 p-4 text-xs text-[#922B21]">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
