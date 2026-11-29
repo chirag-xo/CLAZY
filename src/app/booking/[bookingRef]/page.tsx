@@ -36,23 +36,23 @@ export default async function BookingConfirmationPage({
 
   if (!booking) {
     return (
-      <div className="flex min-h-screen flex-col bg-cream">
+      <div className="flex min-h-screen flex-col bg-white">
         <Header />
         <main className="flex-1 py-16 px-4 sm:px-6">
-          <div className="mx-auto max-w-lg rounded-3xl border border-warm-beige bg-white p-8 sm:p-12 text-center shadow-sm">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FADBD8]/40 text-[#922B21]">
+          <div className="mx-auto max-w-lg rounded-3xl border border-[#E9DCD0] bg-white p-8 sm:p-12 text-center bh-shadow">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FCE0EA] text-[#B96C50]">
               <AlertCircle className="h-8 w-8" />
             </div>
-            <h2 className="mt-4 font-display text-2xl font-bold text-dark-brown">
+            <h2 className="mt-4 font-display text-3xl font-normal text-dark-brown">
               Booking Not Found
             </h2>
-            <p className="mt-2 text-sm text-brand-text-muted">
+            <p className="mt-2 text-sm text-cocoa font-medium">
               We couldn&apos;t locate booking reference <strong>{bookingRef}</strong>. Please check your reference code or link.
             </p>
             <div className="mt-6">
               <Link
                 href="/experiences"
-                className="inline-flex items-center gap-2 rounded-full bg-terracotta px-6 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-terracotta/90"
+                className="bh-btn-shadow inline-flex items-center gap-2 rounded-full bg-terracotta px-6 py-2.5 text-xs font-extrabold text-white hover:bg-clay-hover"
               >
                 Browse Workshops
                 <ArrowRight className="h-4 w-4" />
@@ -66,7 +66,7 @@ export default async function BookingConfirmationPage({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream">
+    <div className="flex min-h-screen flex-col bg-white">
       <Header />
 
       <main className="flex-1 py-10 sm:py-16">

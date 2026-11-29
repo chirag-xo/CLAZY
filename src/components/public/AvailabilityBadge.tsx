@@ -8,15 +8,15 @@ interface AvailabilityBadgeProps {
 
 export function AvailabilityBadge({ label, className }: AvailabilityBadgeProps) {
   const styles = {
-    Available: "bg-sage-green/20 text-[#405638] border-sage-green/40",
-    "Filling Fast": "bg-butter-yellow/40 text-[#7A610A] border-butter-yellow/60 font-semibold animate-pulse",
-    "Sold Out": "bg-[#FADBD8] text-[#922B21] border-[#F1948A]",
+    Available: "bg-[#DDF0E4] text-[#2D6643] border border-[#B9E0C9]/70",
+    "Filling Fast": "bg-[#FFF1CC] text-[#7A5A1E] border border-[#FED57D] animate-pulse",
+    "Sold Out": "bg-[#FCE0EA] text-[#9A3E62] border border-[#F7A8C2]",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium tracking-wide transition-colors",
+        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-extrabold tracking-wide transition-colors shadow-2xs",
         styles[label],
         className
       )}

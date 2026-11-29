@@ -35,10 +35,10 @@ export default function PrivateEventsPage() {
   ];
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream">
+    <div className="flex min-h-screen flex-col bg-white">
       <Header />
 
-      <main className="flex-1 py-12 sm:py-16">
+      <main className="flex-1 py-12 sm:py-16 bg-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             {/* Left Column: Info & Use Cases */}

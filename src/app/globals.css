@@ -1,65 +1,112 @@
 /**
  * Clazy Design Tokens & Global Styles
- * Brand colours, typography, and spacing for Tailwind CSS v4.
+ * Inspired by Bizyheart Studio: crisp white base, Lilita One display, Nunito body & Gochi Hand accents.
  */
 
 @import "tailwindcss";
 
 @theme {
-  /* Brand colours */
-  --color-cream: #FFF9F1;
-  --color-warm-beige: #F2E7D9;
-  --color-terracotta: #B96C50;
-  --color-pastel-pink: #F4CCD2;
-  --color-butter-yellow: #F5E3A2;
-  --color-sage-green: #BBCBB2;
-  --color-dark-brown: #3D302B;
+  /* Base & Paper colours */
+  --color-paper: #FFFFFF;
+  --color-cream: #FFFFFF; /* Pure clean white base */
+  --color-white: #FFFFFF;
+  
+  /* Ink & Typography colours */
+  --color-dark-brown: #2B2421; /* --ink-head & --ink-strong */
+  --color-ink: #55504C;
+  --color-cocoa: #6B6460;
+  --color-brand-text: #2B2421;
+  --color-brand-text-muted: #6B6460;
+
+  /* Clay & Earthy accents */
+  --color-terracotta: #B96C50; /* Signature Clazy Clay */
+  --color-clay: #B68968;
+  --color-clay-hover: #A87C5C;
+  
+  /* Soft latte lines & backgrounds */
+  --color-latte: #F4E8DC;
+  --color-latte-line: #E9DCD0;
+  --color-warm-beige: #E9DCD0; /* Soft border */
+
+  /* Playful pastel accents */
+  --color-butter: #FED57D;
+  --color-butter-soft: #FFF1CC;
+  --color-butter-yellow: #FED57D;
+  --color-pink-soft: #FCE0EA;
+  --color-pastel-pink: #FCE0EA;
+  --color-lav-soft: #ECE8FA;
+  --color-sky-soft: #E1EEFA;
+  --color-mint-soft: #DDF0E4;
+  --color-mint: #B9E0C9;
+  --color-sage-green: #B9E0C9;
+  --color-peach: #F8D7B3;
 
   /* Semantic aliases */
   --color-brand-primary: #B96C50;
-  --color-brand-secondary: #F4CCD2;
-  --color-brand-accent: #F5E3A2;
-  --color-brand-surface: #FFF9F1;
-  --color-brand-muted: #F2E7D9;
-  --color-brand-text: #3D302B;
-  --color-brand-text-muted: #7A6A60;
+  --color-brand-secondary: #F4E8DC;
+  --color-brand-accent: #FED57D;
+  --color-brand-surface: #FFFFFF;
+  --color-brand-muted: #E9DCD0;
 
   /* Status colours */
-  --color-status-available: #BBCBB2;
-  --color-status-filling-fast: #F5E3A2;
-  --color-status-sold-out: #E8A0A0;
+  --color-status-available: #B9E0C9;
+  --color-status-filling-fast: #FED57D;
+  --color-status-sold-out: #FCE0EA;
 
   /* Border radius */
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
+  --radius-2xl: 1.75rem;
+  --radius-3xl: 2rem;
   --radius-full: 9999px;
 
   /* Font families */
-  --font-display: var(--font-display, "DM Serif Display", Georgia, serif);
-  --font-sans: var(--font-sans, "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  --font-handwritten: var(--font-handwritten, "Caveat", cursive);
+  --font-display: "Lilita One", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --font-sans: "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-handwritten: "Gochi Hand", "Comic Sans MS", cursive;
 }
 
 /* Base Styles */
 html {
   scroll-behavior: smooth;
+  background-color: #FFFFFF;
 }
 
 body {
-  background-color: #FFF9F1;
-  color: #3D302B;
-  font-family: var(--font-sans, "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif);
+  background-color: #FFFFFF;
+  color: #55504C;
+  font-family: var(--font-sans, "Nunito", sans-serif);
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display, "DM Serif Display", Georgia, serif);
+  font-family: var(--font-display, "Lilita One", sans-serif);
+  color: #2B2421;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.font-display {
+  font-family: var(--font-display, "Lilita One", sans-serif);
 }
 
 .font-handwritten {
-  font-family: var(--font-handwritten, "Caveat", cursive);
+  font-family: var(--font-handwritten, "Gochi Hand", cursive);
+}
+
+/* Organic card & button shadows from Bizyheart */
+.bh-shadow {
+  box-shadow: 0 2px 0 rgba(122, 87, 59, 0.06), 0 10px 24px -10px rgba(122, 87, 59, 0.22);
+}
+
+.bh-shadow-sm {
+  box-shadow: 0 2px 0 rgba(122, 87, 59, 0.04), 0 6px 14px -6px rgba(122, 87, 59, 0.16);
+}
+
+.bh-btn-shadow {
+  box-shadow: 0 6px 14px -8px rgba(91, 60, 36, 0.4);
 }
 
 .text-balance {

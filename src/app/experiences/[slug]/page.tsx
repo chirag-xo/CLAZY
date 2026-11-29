@@ -43,10 +43,10 @@ export default async function WorkshopDetailPage({ params }: WorkshopDetailPageP
   const lowestPrice = Math.min(...experience.sessions.map((s) => s.priceInPaise));
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream pb-20 md:pb-0">
+    <div className="flex min-h-screen flex-col bg-white pb-20 md:pb-0">
       <Header />
 
-      <main className="flex-1 py-8 sm:py-12">
+      <main className="flex-1 py-8 sm:py-12 bg-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           {/* Breadcrumb Navigation */}
           <nav className="mb-6 flex items-center gap-1.5 text-xs text-brand-text-muted">

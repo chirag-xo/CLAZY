@@ -24,7 +24,7 @@ function InstagramIcon({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-warm-beige bg-[#FBF4EB] text-dark-brown">
+    <footer className="border-t border-[#E9DCD0] bg-white text-dark-brown">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4 lg:gap-12">
           {/* Brand Info */}
@@ -38,28 +38,28 @@ export function Footer() {
                 className="h-9 w-auto object-contain mb-3"
               />
             </Link>
-            <p className="font-handwritten text-xl text-terracotta">
+            <p className="font-handwritten text-2xl text-terracotta">
               {BRAND_TAGLINE}
             </p>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-brand-text-muted">
-              We curate guided clay painting experiences and creative workshops at beautiful cafés across Haridwar, Dehradun, and Rishikesh. Relax, paint, sip coffee, and connect.
+            <p className="mt-3 max-w-md text-sm font-medium leading-relaxed text-cocoa">
+              Guided clay painting experiences at beautiful cafés across Haridwar, Dehradun, and Rishikesh. Relax, paint, sip coffee, and connect.
             </p>
-            <div className="mt-6 flex items-center gap-4 text-terracotta">
+            <div className="mt-5 flex items-center gap-4 text-terracotta">
               <a
                 href="https://instagram.com/clazy.in"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 text-xs font-medium text-dark-brown/80 hover:text-terracotta"
+                className="flex items-center gap-1.5 text-xs font-bold text-dark-brown hover:text-terracotta transition-colors"
               >
                 <InstagramIcon className="h-4 w-4 text-terracotta" />
                 @clazy.in
               </a>
-              <span className="text-warm-beige">•</span>
+              <span className="text-[#E9DCD0]">•</span>
               <a
                 href="https://wa.me/919876543210"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 text-xs font-medium text-dark-brown/80 hover:text-terracotta"
+                className="flex items-center gap-1.5 text-xs font-bold text-dark-brown hover:text-terracotta transition-colors"
               >
                 <Phone className="h-4 w-4 text-terracotta" />
                 WhatsApp
@@ -69,39 +69,29 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-display text-base font-semibold text-dark-brown">
+            <h4 className="font-display text-lg font-normal text-dark-brown">
               Explore
             </h4>
-            <ul className="mt-4 space-y-2.5 text-sm text-brand-text-muted">
+            <ul className="mt-4 space-y-2.5 text-sm font-semibold text-cocoa">
               <li>
-                <Link href="/experiences" className="hover:text-terracotta transition-colors">
+                <Link href="/#workshops" className="hover:text-dark-brown transition-colors">
                   Upcoming Workshops
                 </Link>
               </li>
               <li>
-                <Link href="/private-events" className="hover:text-terracotta transition-colors">
+                <Link href="/private-events" className="hover:text-dark-brown transition-colors">
                   Host Private Events
-                </Link>
-              </li>
-              <li>
-                <Link href="/#how-it-works" className="hover:text-terracotta transition-colors">
-                  How It Works
-                </Link>
-              </li>
-              <li>
-                <Link href="/#about" className="hover:text-terracotta transition-colors">
-                  Our Story
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Cities & Policies */}
+          {/* Cities */}
           <div>
-            <h4 className="font-display text-base font-semibold text-dark-brown">
+            <h4 className="font-display text-lg font-normal text-dark-brown">
               Locations
             </h4>
-            <div className="mt-4 flex flex-col gap-2 text-sm text-brand-text-muted">
+            <div className="mt-4 flex flex-col gap-2.5 text-sm font-semibold text-cocoa">
               <span className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-terracotta shrink-0" />
                 Haridwar, Uttarakhand
@@ -119,7 +109,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 border-t border-warm-beige/80 pt-6 text-xs text-brand-text-muted sm:flex sm:items-center sm:justify-between">
+        <div className="mt-12 border-t border-[#E9DCD0] pt-6 text-xs font-semibold text-cocoa sm:flex sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Clazy Experiences. All rights reserved.</p>
           <p className="mt-2 sm:mt-0 flex items-center gap-1">
             Made with <Heart className="h-3 w-3 fill-terracotta text-terracotta" /> for creative souls.

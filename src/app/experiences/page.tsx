@@ -17,34 +17,34 @@ export default async function ExperiencesPage({ searchParams }: ExperiencesPageP
   const workshops = await getPublishedExperiences({ city: currentCity === "All" ? undefined : currentCity });
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream">
+    <div className="flex min-h-screen flex-col bg-white">
       <Header />
 
-      <main className="flex-1 py-12 sm:py-16">
+      <main className="flex-1 py-12 sm:py-16 bg-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           {/* Header & Title */}
           <div className="max-w-2xl">
             <span className="font-handwritten text-2xl text-terracotta">Handcrafted sessions</span>
-            <h1 className="mt-1 font-display text-4xl font-bold tracking-tight text-dark-brown sm:text-5xl">
+            <h1 className="mt-1 font-display text-4xl sm:text-5xl font-normal text-dark-brown">
               Upcoming Workshops
             </h1>
-            <p className="mt-3 text-base text-brand-text-muted">
+            <p className="mt-3 text-base text-cocoa font-medium">
               Select a workshop below to view available time slots, café venue details, and reserve your seats.
             </p>
           </div>
 
           {/* City Filter Tabs */}
-          <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-warm-beige pb-4">
-            <span className="text-xs font-semibold uppercase tracking-wider text-dark-brown/60 mr-2 flex items-center gap-1">
+          <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[#E9DCD0] pb-5">
+            <span className="text-xs font-bold uppercase tracking-wider text-cocoa mr-2 flex items-center gap-1">
               <MapPin className="h-3.5 w-3.5 text-terracotta" /> City:
             </span>
 
             <Link
               href="/experiences"
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+              className={`rounded-full px-5 py-2 text-xs font-extrabold transition-all ${
                 currentCity === "All"
-                  ? "bg-terracotta text-white shadow-xs"
-                  : "bg-white text-dark-brown hover:bg-warm-beige/40 border border-warm-beige"
+                  ? "bg-dark-brown text-white shadow-xs"
+                  : "bg-[#F4E8DC] text-dark-brown hover:bg-[#E9DCD0]"
               }`}
             >
               All Cities
@@ -54,10 +54,10 @@ export default async function ExperiencesPage({ searchParams }: ExperiencesPageP
               <Link
                 key={cityName}
                 href={`/experiences?city=${cityName}`}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                className={`rounded-full px-5 py-2 text-xs font-extrabold transition-all ${
                   currentCity.toLowerCase() === cityName.toLowerCase()
-                    ? "bg-terracotta text-white shadow-xs"
-                    : "bg-white text-dark-brown hover:bg-warm-beige/40 border border-warm-beige"
+                    ? "bg-dark-brown text-white shadow-xs"
+                    : "bg-[#F4E8DC] text-dark-brown hover:bg-[#E9DCD0]"
                 }`}
               >
                 {cityName}

@@ -25,7 +25,7 @@ export function WorkshopGallery({ initialWorkshops }: WorkshopGalleryProps) {
   return (
     <div id="workshops" className="scroll-mt-20">
       {/* City Filter Pills */}
-      <div className="mb-8 flex flex-wrap items-center justify-center gap-2">
+      <div className="mb-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
         {CITIES.map((city) => {
           const isActive = selectedCity === city;
           return (
@@ -33,13 +33,13 @@ export function WorkshopGallery({ initialWorkshops }: WorkshopGalleryProps) {
               key={city}
               type="button"
               onClick={() => setSelectedCity(city)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-extrabold transition-all duration-150 ${
                 isActive
-                  ? "bg-dark-brown text-white shadow-sm"
-                  : "border border-warm-beige bg-white/80 text-dark-brown/80 hover:bg-white hover:text-dark-brown"
+                  ? "bg-dark-brown text-white shadow-sm scale-105"
+                  : "bg-[#F4E8DC] text-dark-brown hover:bg-[#E9DCD0]"
               }`}
             >
-              {city !== "All" && <MapPin className="h-3 w-3" />}
+              {city !== "All" && <MapPin className="h-3.5 w-3.5" />}
               {city === "All" ? "All Cities" : city}
             </button>
           );
@@ -48,24 +48,24 @@ export function WorkshopGallery({ initialWorkshops }: WorkshopGalleryProps) {
 
       {/* Workshop Grid */}
       {filteredWorkshops.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {filteredWorkshops.map((workshop) => (
             <WorkshopCard key={workshop.id} workshop={workshop} />
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-warm-beige bg-white/60 p-12 text-center">
+        <div className="rounded-3xl border border-[#E9DCD0] bg-[#FDFBF7] p-12 text-center bh-shadow-sm">
           <Sparkles className="mx-auto h-8 w-8 text-terracotta/60 mb-3" />
-          <h3 className="font-display text-lg font-bold text-dark-brown">
+          <h3 className="font-display text-xl font-normal text-dark-brown">
             No workshops scheduled in {selectedCity} right now
           </h3>
-          <p className="mt-1 text-sm text-brand-text-muted">
+          <p className="mt-1 text-sm text-cocoa font-medium">
             New weekend sessions drop every Tuesday. Want to host a private event instead?
           </p>
           <div className="mt-5">
             <Link
               href="/private-events"
-              className="inline-flex items-center gap-1.5 rounded-full bg-terracotta px-5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-terracotta/90"
+              className="bh-btn-shadow inline-flex items-center gap-1.5 rounded-full bg-terracotta px-6 py-2.5 text-xs font-extrabold text-white hover:bg-clay-hover"
             >
               Enquire for Private Event
             </Link>

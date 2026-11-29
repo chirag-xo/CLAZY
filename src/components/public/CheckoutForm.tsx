@@ -144,7 +144,7 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
           contact: formData.phone,
         },
         theme: {
-          color: "#B96C50", // Clazy Terracotta brand colour
+          color: "#B96C50", // Clazy Clay brand colour
         },
         handler: async (response: {
           razorpay_order_id: string;
@@ -202,54 +202,56 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
       <div className="lg:col-span-7">
         <form
           onSubmit={handlePay}
-          className="rounded-3xl border border-warm-beige bg-white p-6 sm:p-10 shadow-sm"
+          className="bh-shadow rounded-3xl border border-[#E9DCD0] bg-white p-6 sm:p-10"
         >
-          <div className="flex items-center justify-between border-b border-warm-beige pb-6">
+          <div className="flex items-center justify-between border-b border-[#E9DCD0] pb-6">
             <div>
-              <h2 className="font-display text-2xl font-bold tracking-tight text-dark-brown">
+              <h2 className="font-display text-3xl font-normal text-dark-brown">
                 Guest Checkout
               </h2>
-              <p className="mt-1 text-xs text-brand-text-muted">
-                No account required. Instant confirmation delivered to your screen & email.
+              <p className="mt-1 text-xs font-semibold text-cocoa">
+                No account required. Instant confirmation delivered to your screen & WhatsApp/email.
               </p>
             </div>
-            <ShieldCheck className="h-7 w-7 text-terracotta shrink-0" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F4E8DC] text-terracotta">
+              <ShieldCheck className="h-6 w-6" />
+            </div>
           </div>
 
           {/* Mobile-only Workshop Info Banner */}
-          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-warm-beige bg-cream/50 p-3 lg:hidden">
+          <div className="mt-5 flex items-center gap-3.5 rounded-2xl border border-[#E9DCD0] bg-[#FDFBF7] p-3.5 lg:hidden">
             {experience.posterUrl && (
               <img
                 src={experience.posterUrl}
                 alt={experience.title}
-                className="h-12 w-12 rounded-xl object-cover shrink-0"
+                className="h-14 w-14 rounded-xl object-cover shrink-0"
               />
             )}
             <div className="min-w-0 flex-1">
-              <h3 className="font-display text-sm font-bold text-dark-brown truncate">
+              <h3 className="font-display text-base font-normal text-dark-brown truncate">
                 {experience.title}
               </h3>
-              <p className="text-xs text-brand-text-muted truncate">
+              <p className="text-xs font-semibold text-cocoa truncate">
                 {session.venue.name}, {session.venue.city} • {new Date(session.date).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}
               </p>
             </div>
           </div>
 
           {errorMessage && (
-            <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-[#F1948A] bg-[#FADBD8]/40 p-4 text-xs text-[#922B21]">
+            <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-[#F1948A] bg-[#FCE0EA] p-4 text-xs font-bold text-[#922B21]">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
               <span>{errorMessage}</span>
             </div>
           )}
 
           {/* Seat Quantity Selector */}
-          <div className="mt-6 rounded-2xl border border-warm-beige bg-cream/40 p-5">
+          <div className="mt-6 rounded-2xl border border-[#E9DCD0] bg-[#FDFBF7] p-5">
             <div className="flex items-center justify-between">
               <div>
-                <span className="font-display text-base font-bold text-dark-brown block">
+                <span className="font-display text-xl font-normal text-dark-brown block">
                   Select Seats
                 </span>
-                <span className="text-xs text-brand-text-muted">
+                <span className="text-xs font-bold text-cocoa">
                   {formatAmount(session.priceInPaise)} per seat • Max {maxAllowed} available
                 </span>
               </div>
@@ -259,19 +261,19 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                   type="button"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
                   disabled={quantity <= 1}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-warm-beige bg-white text-dark-brown hover:bg-cream disabled:opacity-40"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F4E8DC] text-dark-brown hover:bg-[#E9DCD0] disabled:opacity-40 transition-colors"
                   aria-label="Decrease quantity"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
-                <span className="font-display text-lg font-bold text-dark-brown min-w-[1.5rem] text-center">
+                <span className="font-display text-2xl font-normal text-dark-brown min-w-[2rem] text-center">
                   {quantity}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQuantity(Math.min(maxAllowed, quantity + 1))}
                   disabled={quantity >= maxAllowed}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-warm-beige bg-white text-dark-brown hover:bg-cream disabled:opacity-40"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F4E8DC] text-dark-brown hover:bg-[#E9DCD0] disabled:opacity-40 transition-colors"
                   aria-label="Increase quantity"
                 >
                   <Plus className="h-4 w-4" />
@@ -282,12 +284,12 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
 
           {/* Contact Details */}
           <div className="mt-6 space-y-4">
-            <h3 className="font-display text-lg font-bold text-dark-brown">
-              Primary Participant Contact
+            <h3 className="font-display text-xl font-normal text-dark-brown">
+              Participant Details
             </h3>
 
             <div>
-              <label className="block text-xs font-semibold text-dark-brown">
+              <label className="block text-xs font-extrabold text-dark-brown">
                 Full Name *
               </label>
               <input
@@ -296,13 +298,13 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="e.g. Ananya Sen"
-                className="mt-1 w-full rounded-xl border border-warm-beige bg-cream/20 px-3.5 py-2.5 text-sm text-dark-brown focus:border-terracotta focus:outline-none"
+                className="mt-1.5 w-full rounded-2xl border border-[#E9DCD0] bg-[#FAFAFA] px-4 py-3 text-sm font-semibold text-dark-brown focus:bg-white focus:border-terracotta focus:outline-none transition-colors"
               />
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-dark-brown">
+                <label className="block text-xs font-extrabold text-dark-brown">
                   Phone / WhatsApp Number *
                 </label>
                 <input
@@ -312,12 +314,12 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   placeholder="10-digit mobile number"
-                  className="mt-1 w-full rounded-xl border border-warm-beige bg-cream/20 px-3.5 py-2.5 text-sm text-dark-brown focus:border-terracotta focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-[#E9DCD0] bg-[#FAFAFA] px-4 py-3 text-sm font-semibold text-dark-brown focus:bg-white focus:border-terracotta focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-dark-brown">
+                <label className="block text-xs font-extrabold text-dark-brown">
                   Email Address *
                 </label>
                 <input
@@ -326,13 +328,13 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="name@example.com"
-                  className="mt-1 w-full rounded-xl border border-warm-beige bg-cream/20 px-3.5 py-2.5 text-sm text-dark-brown focus:border-terracotta focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-[#E9DCD0] bg-[#FAFAFA] px-4 py-3 text-sm font-semibold text-dark-brown focus:bg-white focus:border-terracotta focus:outline-none transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-dark-brown">
+              <label className="block text-xs font-extrabold text-dark-brown">
                 Special Requests / Dietary Notes (Optional)
               </label>
               <textarea
@@ -341,15 +343,15 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                 onChange={(e) =>
                   setFormData({ ...formData, specialRequirements: e.target.value })
                 }
-                placeholder="Left-handed painter, birthday message on table, etc."
-                className="mt-1 w-full rounded-xl border border-warm-beige bg-cream/20 px-3.5 py-2.5 text-sm text-dark-brown focus:border-terracotta focus:outline-none resize-none"
+                placeholder="Left-handed painter, birthday celebration, seating preference, etc."
+                className="mt-1.5 w-full rounded-2xl border border-[#E9DCD0] bg-[#FAFAFA] px-4 py-3 text-sm font-semibold text-dark-brown focus:bg-white focus:border-terracotta focus:outline-none resize-none transition-colors"
               />
             </div>
           </div>
 
           {/* Consents & Policy Acceptance */}
-          <div className="mt-6 space-y-3 border-t border-warm-beige pt-6">
-            <label className="flex items-start gap-3 cursor-pointer text-xs text-brand-text-muted">
+          <div className="mt-6 space-y-3 border-t border-[#E9DCD0] pt-6">
+            <label className="flex items-start gap-3 cursor-pointer text-xs font-semibold text-cocoa">
               <input
                 type="checkbox"
                 required
@@ -357,21 +359,21 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                 onChange={(e) =>
                   setFormData({ ...formData, acceptedTerms: e.target.checked })
                 }
-                className="mt-0.5 h-4 w-4 rounded text-terracotta border-warm-beige focus:ring-terracotta"
+                className="mt-0.5 h-4 w-4 rounded text-terracotta border-[#E9DCD0] focus:ring-terracotta"
               />
               <span>
-                I agree to the <strong>Cancellation & Refund Policy</strong> (full refund up to 48 hrs prior) and workshop guidelines. *
+                I agree to the <strong className="text-dark-brown">Cancellation & Refund Policy</strong> (full refund up to 48 hrs prior) and workshop guidelines. *
               </span>
             </label>
 
-            <label className="flex items-start gap-3 cursor-pointer text-xs text-brand-text-muted">
+            <label className="flex items-start gap-3 cursor-pointer text-xs font-semibold text-cocoa">
               <input
                 type="checkbox"
                 checked={formData.marketingConsent}
                 onChange={(e) =>
                   setFormData({ ...formData, marketingConsent: e.target.checked })
                 }
-                className="mt-0.5 h-4 w-4 rounded text-terracotta border-warm-beige focus:ring-terracotta"
+                className="mt-0.5 h-4 w-4 rounded text-terracotta border-[#E9DCD0] focus:ring-terracotta"
               />
               <span>
                 Send me updates on future weekend workshops via WhatsApp / email.
@@ -384,12 +386,12 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-terracotta py-4 text-base font-semibold text-white shadow-sm transition-all hover:bg-terracotta/90 disabled:opacity-60"
+              className="bh-btn-shadow flex w-full items-center justify-center gap-2 rounded-full bg-terracotta py-4 text-base font-extrabold text-white transition-all hover:bg-clay-hover hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60"
             >
               {loading ? (
                 <>
                   <Loader2 className="h-5 w-5 animate-spin" />
-                  Reserving Seats...
+                  Holding Seats...
                 </>
               ) : (
                 <>
@@ -398,8 +400,8 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                 </>
               )}
             </button>
-            <p className="mt-2 text-center text-xs text-brand-text-muted">
-              Secured by Razorpay • UPI, Credit/Debit Cards, Netbanking
+            <p className="mt-2.5 text-center text-xs font-semibold text-cocoa">
+              Secured by Razorpay • UPI, Google Pay, Cards, Netbanking
             </p>
           </div>
         </form>
@@ -407,14 +409,14 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
 
       {/* Right Column: Workshop Summary Card */}
       <div className="lg:col-span-5">
-        <div className="rounded-3xl border border-warm-beige bg-white p-6 sm:p-8 shadow-sm">
-          <h3 className="font-display text-xl font-bold text-dark-brown mb-4">
+        <div className="bh-shadow rounded-3xl border border-[#E9DCD0] bg-white p-6 sm:p-8">
+          <h3 className="font-display text-2xl font-normal text-dark-brown mb-5">
             Order Summary
           </h3>
 
-          <div className="flex gap-4 border-b border-warm-beige pb-5">
+          <div className="flex gap-4 border-b border-[#E9DCD0] pb-5">
             {experience.posterUrl && (
-              <div className="relative h-20 w-20 overflow-hidden rounded-xl bg-warm-beige shrink-0">
+              <div className="relative h-20 w-20 overflow-hidden rounded-2xl bg-[#F4E8DC] shrink-0">
                 <img
                   src={experience.posterUrl}
                   alt={experience.title}
@@ -423,10 +425,10 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
               </div>
             )}
             <div>
-              <h4 className="font-display text-base font-bold text-dark-brown">
+              <h4 className="font-display text-xl font-normal text-dark-brown">
                 {experience.title}
               </h4>
-              <div className="mt-1 flex items-center gap-1.5 text-xs text-brand-text-muted">
+              <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-cocoa">
                 <MapPin className="h-3.5 w-3.5 text-terracotta shrink-0" />
                 <span>{session.venue.name}, {session.venue.city}</span>
               </div>
@@ -434,7 +436,7 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
           </div>
 
           {/* Timing Meta */}
-          <div className="mt-5 space-y-2 border-b border-warm-beige pb-5 text-xs text-dark-brown">
+          <div className="mt-5 space-y-2 border-b border-[#E9DCD0] pb-5 text-xs font-bold text-dark-brown">
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4 text-terracotta shrink-0" />
               <span>
@@ -455,28 +457,30 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
           </div>
 
           {/* Pricing Breakdown */}
-          <div className="mt-5 space-y-2 text-xs">
-            <div className="flex justify-between text-brand-text-muted">
+          <div className="mt-5 space-y-2 text-xs font-semibold">
+            <div className="flex justify-between text-cocoa">
               <span>Ticket price ({formatAmount(session.priceInPaise)} × {quantity})</span>
-              <span>{formatAmount(totalAmountInPaise)}</span>
+              <span className="text-dark-brown font-bold">{formatAmount(totalAmountInPaise)}</span>
             </div>
-            <div className="flex justify-between text-brand-text-muted">
-              <span>Taxes & Café Inclusions</span>
-              <span className="text-sage-green font-semibold">Included</span>
+            <div className="flex justify-between text-cocoa">
+              <span>Materials & Café Beverage</span>
+              <span className="rounded-full bg-[#DDF0E4] px-2 py-0.5 text-[11px] font-extrabold text-[#2D6643]">Included</span>
             </div>
-            <div className="border-t border-warm-beige pt-3 flex justify-between font-display text-lg font-bold text-dark-brown">
-              <span>Total Payable</span>
-              <span>{formatAmount(totalAmountInPaise)}</span>
+            <div className="border-t border-[#E9DCD0] pt-4 flex justify-between items-baseline text-dark-brown">
+              <span className="font-display text-lg font-normal">Total Payable</span>
+              <span className="font-display text-2xl font-normal text-dark-brown">
+                {formatAmount(totalAmountInPaise)}
+              </span>
             </div>
           </div>
 
           {/* Trust reassurance */}
-          <div className="mt-6 rounded-2xl bg-cream/60 p-4 text-xs text-brand-text-muted space-y-1.5">
-            <span className="font-semibold text-dark-brown flex items-center gap-1.5">
+          <div className="mt-6 rounded-2xl bg-[#FFF1CC]/60 border border-[#FED57D]/40 p-4 text-xs font-semibold text-[#5C4510] space-y-1">
+            <span className="font-bold flex items-center gap-1.5">
               <Sparkles className="h-3.5 w-3.5 text-terracotta" /> What happens next?
             </span>
-            <p>
-              Your seats are temporarily held for 10 minutes while you complete payment. Upon successful confirmation, you will receive an instant booking pass and directions to the café.
+            <p className="leading-relaxed">
+              Your seats are held for 10 minutes while you complete payment. Upon confirmation, your booking pass and café directions will appear instantly on screen.
             </p>
           </div>
         </div>
