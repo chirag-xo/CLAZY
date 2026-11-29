@@ -79,7 +79,7 @@ describe("Database Schema & Migrations Verification", () => {
     });
 
     it("seeds real venues", () => {
-      expect(seedSql).toContain("Snowberry Café");
+      expect(seedSql).toContain("Snowberry");
       expect(seedSql).toContain("The Mountain Brew");
       expect(seedSql).toContain("Ganga View Terrace Lounge");
     });

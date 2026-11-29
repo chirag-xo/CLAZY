@@ -62,23 +62,22 @@ export interface ExperienceDetail {
 const FALLBACK_EXPERIENCES: ExperienceDetail[] = [
   {
     id: "e0000000-0000-0000-0000-000000000001",
-    title: "Clay Painting Workshop — Weekend Special",
+    title: "CLAZY × SNOWBERRY — Clay Painting Workshop",
     slug: "clay-painting-workshop",
     shortDescription:
-      "Pick a raw clay product, splash your colours, sip your coffee, and create unforgettable memories.",
+      "A Creative Art Experience: Pick a handcrafted clay piece, paint with vibrant colours, and create unforgettable memories.",
     description:
-      "Join us for a relaxing 2-hour clay painting workshop at Snowberry Café, Haridwar. Whether you are an absolute beginner or an experienced hobbyist, this guided session gives you everything you need to unwind and make something beautiful. All materials, guided tips, and a complimentary beverage are included. Take home your finished artwork!",
-    posterUrl:
-      "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1200&q=80",
+      "Join us for a 3-hour creative clay painting workshop at Snowberry Haridwar. Whether you are an absolute beginner or an experienced hobbyist, this guided session gives you everything you need to unwind and make something beautiful. All materials, guided tips, and a complimentary café beverage are included. Take home your finished artwork!",
+    posterUrl: "/workshops/snowberry-clay-painting.jpg",
     galleryUrls: [
-      "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&q=80",
+      "/workshops/snowberry-clay-painting.jpg",
       "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80",
     ],
     inclusions: [
       "1 handcrafted clay product to paint & keep",
       "All painting supplies, acrylics, brushes & aprons",
       "Step-by-step guidance by our host",
-      "Complimentary café beverage / snack",
+      "Complimentary café beverage / dessert snack",
       "Safe packaging to carry your artwork home",
     ],
     ageGuidelines:
@@ -102,36 +101,36 @@ const FALLBACK_EXPERIENCES: ExperienceDetail[] = [
     ],
     cancellationPolicy:
       "Full refund if cancelled at least 48 hours before the workshop session. 50% refund up to 24 hours prior. No refunds within 24 hours of session start.",
-    seoTitle: "Clay Painting Workshop in Haridwar | Clazy",
+    seoTitle: "CLAZY × SNOWBERRY Clay Painting Workshop in Haridwar",
     seoDescription:
-      "Book your spot for the Weekend Clay Painting Workshop in Haridwar. All materials and complimentary café beverage included.",
+      "Book your spot for the CLAZY × SNOWBERRY Clay Painting Workshop in Haridwar on Saturday, 5th Dec 2026, 3:00 PM – 6:00 PM.",
     categoryName: "Clay Painting",
     sessions: [
       {
         id: "s0000000-0000-0000-0000-000000000001",
         date: "2026-12-05",
-        startTime: "11:00",
-        endTime: "13:00",
+        startTime: "15:00",
+        endTime: "18:00",
         priceInPaise: 34900,
         maxParticipants: 20,
-        confirmedSeats: 14,
+        confirmedSeats: 12,
         reservedSeats: 2,
-        availableSeats: 4,
+        availableSeats: 6,
         maxSeatsPerBooking: 6,
         status: "BOOKING_OPEN",
         venue: {
           id: "v0000000-0000-0000-0000-000000000001",
-          name: "Snowberry Café",
-          address: "Shivalik Nagar, BHEL Road, Haridwar",
+          name: "Snowberry Haridwar",
+          address: "Ranipur More, opposite City Hospital, Prem Nagar, Haridwar",
           city: "Haridwar",
-          mapsLink: "https://maps.google.com/?q=Snowberry+Cafe+Haridwar",
+          mapsLink: "https://maps.google.com/?q=Snowberry+Prem+Nagar+Haridwar",
         },
       },
       {
         id: "s0000000-0000-0000-0000-000000000002",
-        date: "2026-12-05",
+        date: "2026-12-06",
         startTime: "15:00",
-        endTime: "17:00",
+        endTime: "18:00",
         priceInPaise: 34900,
         maxParticipants: 20,
         confirmedSeats: 4,
@@ -141,10 +140,10 @@ const FALLBACK_EXPERIENCES: ExperienceDetail[] = [
         status: "BOOKING_OPEN",
         venue: {
           id: "v0000000-0000-0000-0000-000000000001",
-          name: "Snowberry Café",
-          address: "Shivalik Nagar, BHEL Road, Haridwar",
+          name: "Snowberry Haridwar",
+          address: "Ranipur More, opposite City Hospital, Prem Nagar, Haridwar",
           city: "Haridwar",
-          mapsLink: "https://maps.google.com/?q=Snowberry+Cafe+Haridwar",
+          mapsLink: "https://maps.google.com/?q=Snowberry+Prem+Nagar+Haridwar",
         },
       },
     ],

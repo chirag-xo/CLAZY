@@ -33,10 +33,10 @@ INSERT INTO public.venues (id, name, address, city, maps_link, contact_person, c
 VALUES
     (
         'v0000000-0000-0000-0000-000000000001',
-        'Snowberry Café',
-        'Shivalik Nagar, BHEL Road, Haridwar, Uttarakhand 249403',
+        'Snowberry Haridwar',
+        'Ranipur More, opposite City Hospital, Prem Nagar, Haridwar',
         'Haridwar',
-        'https://maps.google.com/?q=Snowberry+Cafe+Haridwar',
+        'https://maps.google.com/?q=Snowberry+Prem+Nagar+Haridwar',
         'Amit Verma',
         '+919876543210'
     ),
@@ -83,12 +83,12 @@ VALUES
     (
         'e0000000-0000-0000-0000-000000000001',
         'c0000000-0000-0000-0000-000000000001',
-        'Clay Painting Workshop — Weekend Special',
+        'CLAZY × SNOWBERRY — Clay Painting Workshop',
         'clay-painting-workshop',
-        'Pick a raw clay product, splash your colours, sip your coffee, and create unforgettable memories.',
-        'Join us for a relaxing 2-hour clay painting workshop at Snowberry Café, Haridwar. Whether you are an absolute beginner or an experienced hobbyist, this guided session gives you everything you need to unwind and make something beautiful. All materials, guided tips, and a complimentary beverage are included. Take home your finished artwork!',
-        'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1200&q=80',
-        '["https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&q=80", "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80"]'::jsonb,
+        'A Creative Art Experience: Pick a handcrafted clay piece, paint with vibrant colours, and create unforgettable memories.',
+        'Join us for a 3-hour creative clay painting workshop at Snowberry Haridwar. Whether you are an absolute beginner or an experienced hobbyist, this guided session gives you everything you need to unwind and make something beautiful. All materials, guided tips, and a complimentary café beverage are included. Take home your finished artwork!',
+        '/workshops/snowberry-clay-painting.jpg',
+        '["/workshops/snowberry-clay-painting.jpg", "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80"]'::jsonb,
         '["1 handcrafted clay product to paint & keep", "All painting supplies, acrylics, brushes & aprons", "Step-by-step guidance by our host", "Complimentary café beverage / snack", "Safe packaging to carry your artwork home"]'::jsonb,
         'Suitable for ages 8 and above. Children under 12 must be accompanied by an adult.',
         '[
@@ -97,8 +97,8 @@ VALUES
             {"question": "Can I take my painted piece home?", "answer": "Yes, absolutely! We provide protective packaging so you can take your piece home immediately after it dries."}
         ]'::jsonb,
         'Full refund if cancelled at least 48 hours before the workshop session. 50% refund up to 24 hours prior. No refunds within 24 hours of session start.',
-        'Clay Painting Workshop in Haridwar | Clazy',
-        'Book your spot for the Weekend Clay Painting Workshop in Haridwar. All materials and complimentary café beverage included.',
+        'CLAZY × SNOWBERRY Clay Painting Workshop in Haridwar',
+        'Book your spot for the CLAZY × SNOWBERRY Clay Painting Workshop in Haridwar on Saturday, 5th Dec 2026, 3:00 PM – 6:00 PM.',
         'PUBLISHED'
     ),
     (
@@ -156,14 +156,14 @@ INSERT INTO public.sessions (
     status
 )
 VALUES
-    -- Haridwar: Upcoming Saturday Morning
+    -- Haridwar: Saturday Afternoon
     (
         's0000000-0000-0000-0000-000000000001',
         'e0000000-0000-0000-0000-000000000001',
         'v0000000-0000-0000-0000-000000000001',
-        CURRENT_DATE + INTERVAL '5 days',
-        '11:00:00',
-        '13:00:00',
+        '2026-12-05',
+        '15:00:00',
+        '18:00:00',
         34900, -- ₹349
         20,
         14, -- 14 confirmed
