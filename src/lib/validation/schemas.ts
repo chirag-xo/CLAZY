@@ -125,6 +125,6 @@ export const sessionSchema = z.object({
 
 export type ContactInput = z.infer<typeof contactSchema>;
 export type CheckoutInput = z.infer<typeof checkoutSchema>;
-export type EnquiryInput = z.infer<typeof enquirySchema>;
+export type EnquiryInput = z.input<typeof enquirySchema>;
 export type ExperienceInput = z.infer<typeof experienceSchema>;
 export type SessionInput = z.infer<typeof sessionSchema>;
