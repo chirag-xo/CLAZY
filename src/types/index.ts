@@ -4,6 +4,8 @@
  * These match the database schema defined in Phase 1.
  */
 
+export * from "./database";
+
 // --- Category ---
 export interface Category {
   id: string;
