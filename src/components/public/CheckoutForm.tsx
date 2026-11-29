@@ -218,21 +218,26 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
             </div>
           </div>
 
-          {/* Mobile-only Workshop Info Banner */}
-          <div className="mt-5 flex items-center gap-3.5 rounded-2xl border border-[#E9DCD0] bg-[#FDFBF7] p-3.5 lg:hidden">
+          {/* Mobile-only Full Workshop Poster Banner */}
+          <div className="mt-5 rounded-2xl border border-[#E9DCD0] bg-[#FDFBF7] p-4 lg:hidden">
             {experience.posterUrl && (
-              <img
-                src={experience.posterUrl}
-                alt={experience.title}
-                className="h-14 w-14 rounded-xl object-cover shrink-0"
-              />
+              <div className="relative aspect-[4/5] w-full max-w-[280px] mx-auto overflow-hidden rounded-xl border border-[#E9DCD0] mb-3 shadow-xs">
+                <img
+                  src={experience.posterUrl}
+                  alt={experience.title}
+                  className="h-full w-full object-cover"
+                />
+              </div>
             )}
-            <div className="min-w-0 flex-1">
-              <h3 className="font-display text-base font-normal text-dark-brown truncate">
+            <div className="text-center">
+              <h3 className="font-display text-lg font-normal text-dark-brown">
                 {experience.title}
               </h3>
-              <p className="text-xs font-semibold text-cocoa truncate">
-                {session.venue.name}, {session.venue.city} • {new Date(session.date).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}
+              <p className="mt-1 text-xs font-bold text-cocoa">
+                {session.venue.name}, {session.venue.city}
+              </p>
+              <p className="text-xs text-cocoa">
+                {new Date(session.date).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" })} • {session.startTime.slice(0, 5)} – {session.endTime.slice(0, 5)}
               </p>
             </div>
           </div>
@@ -409,29 +414,29 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
 
       {/* Right Column: Workshop Summary Card */}
       <div className="lg:col-span-5">
-        <div className="bh-shadow rounded-3xl border border-[#E9DCD0] bg-white p-6 sm:p-8">
-          <h3 className="font-display text-2xl font-normal text-dark-brown mb-5">
+        <div className="bh-shadow rounded-3xl border border-[#E9DCD0] bg-white p-6 sm:p-7 sticky top-24">
+          <h3 className="font-display text-2xl font-normal text-dark-brown mb-4">
             Order Summary
           </h3>
 
-          <div className="flex gap-4 border-b border-[#E9DCD0] pb-5">
-            {experience.posterUrl && (
-              <div className="relative h-20 w-20 overflow-hidden rounded-2xl bg-[#F4E8DC] shrink-0">
-                <img
-                  src={experience.posterUrl}
-                  alt={experience.title}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            )}
-            <div>
-              <h4 className="font-display text-xl font-normal text-dark-brown">
-                {experience.title}
-              </h4>
-              <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-cocoa">
-                <MapPin className="h-3.5 w-3.5 text-terracotta shrink-0" />
-                <span>{session.venue.name}, {session.venue.city}</span>
-              </div>
+          {/* Full Workshop Poster */}
+          {experience.posterUrl && (
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#F4E8DC] border border-[#E9DCD0] mb-4 shadow-xs">
+              <img
+                src={experience.posterUrl}
+                alt={experience.title}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
+
+          <div className="border-b border-[#E9DCD0] pb-4">
+            <h4 className="font-display text-xl font-normal text-dark-brown">
+              {experience.title}
+            </h4>
+            <div className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-cocoa">
+              <MapPin className="h-3.5 w-3.5 text-terracotta shrink-0" />
+              <span>{session.venue.name}, {session.venue.city}</span>
             </div>
           </div>
 
