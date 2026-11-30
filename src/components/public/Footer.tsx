@@ -29,25 +29,25 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4 lg:gap-12">
           {/* Brand Info */}
           <div className="md:col-span-2">
-            <div className="relative inline-block mb-4">
+            <div className="relative inline-block mb-5">
               {/* Flying bee over footer logo */}
-              <div className="pointer-events-none absolute -top-5 -right-4 sm:-top-6 sm:-right-5 rotate-12 select-none z-10">
+              <div className="pointer-events-none absolute -top-6 sm:-top-8 -right-4 sm:-right-6 rotate-12 select-none z-10">
                 <Image
                   src="/stickers/crayon-bee.png"
                   alt=""
-                  width={70}
-                  height={70}
-                  className="h-9 sm:h-11 w-auto object-contain drop-shadow-2xs"
+                  width={90}
+                  height={90}
+                  className="h-12 sm:h-16 w-auto object-contain drop-shadow-xs"
                 />
               </div>
 
-              <Link href="/" className="inline-block">
+              <Link href="/" className="inline-block transition-transform duration-200 hover:scale-105">
                 <Image
                   src="/logo.png"
                   alt={BRAND_NAME}
-                  width={280}
-                  height={85}
-                  className="h-16 sm:h-20 w-auto object-contain"
+                  width={560}
+                  height={170}
+                  className="h-32 sm:h-40 w-auto object-contain"
                 />
               </Link>
             </div>
