@@ -197,31 +197,39 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
   };
 
   return (
-    <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+    <div className="grid grid-cols-1 gap-8 lg:gap-10 lg:grid-cols-12 pb-20 lg:pb-0">
       {/* Left Column: Guest Contact & Quantity Form */}
       <div className="lg:col-span-7">
         <form
+          id="checkout-form"
           onSubmit={handlePay}
-          className="bh-shadow rounded-3xl border border-[#E9DCD0] bg-white p-6 sm:p-10"
+          className="bh-shadow rounded-3xl border border-[#E9DCD0] bg-white p-5 sm:p-10"
         >
-          <div className="flex items-center justify-between border-b border-[#E9DCD0] pb-6">
+          <div className="flex items-center justify-between border-b border-[#E9DCD0] pb-5 sm:pb-6">
             <div>
-              <h2 className="font-display text-3xl font-normal text-dark-brown">
-                Guest Checkout
-              </h2>
+              <div className="flex items-center gap-2">
+                <h2 className="font-display text-2xl sm:text-3xl font-normal text-dark-brown">
+                  Guest Checkout
+                </h2>
+                <img
+                  src="/stickers/crayon-strawberry.png"
+                  alt=""
+                  className="h-6 sm:h-7 w-auto object-contain rotate-12 inline-block select-none"
+                />
+              </div>
               <p className="mt-1 text-xs font-semibold text-cocoa">
                 No account required. Instant confirmation delivered to your screen & WhatsApp/email.
               </p>
             </div>
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F4E8DC] text-terracotta">
-              <ShieldCheck className="h-6 w-6" />
+            <div className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-[#F4E8DC] text-terracotta shrink-0">
+              <ShieldCheck className="h-5 w-5 sm:h-6 sm:w-6" />
             </div>
           </div>
 
-          {/* Mobile-only Full Workshop Poster Banner */}
-          <div className="mt-5 rounded-2xl border border-[#E9DCD0] bg-[#FDFBF7] p-4 lg:hidden">
+          {/* Mobile-only Compact Workshop Summary Card */}
+          <div className="mt-4 rounded-2xl border border-[#E9DCD0] bg-[#FDFBF7] p-3 lg:hidden flex items-center gap-3">
             {experience.posterUrl && (
-              <div className="relative aspect-[4/5] w-full max-w-[280px] mx-auto overflow-hidden rounded-xl border border-[#E9DCD0] mb-3 shadow-xs">
+              <div className="relative aspect-[4/5] w-16 shrink-0 overflow-hidden rounded-xl border border-[#E9DCD0] shadow-xs">
                 <img
                   src={experience.posterUrl}
                   alt={experience.title}
@@ -229,31 +237,31 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                 />
               </div>
             )}
-            <div className="text-center">
-              <h3 className="font-display text-lg font-normal text-dark-brown">
+            <div className="flex-1 min-w-0">
+              <h3 className="font-display text-base font-normal text-dark-brown truncate">
                 {experience.title}
               </h3>
-              <p className="mt-1 text-xs font-bold text-cocoa">
+              <p className="text-xs font-bold text-terracotta truncate">
                 {session.venue.name}, {session.venue.city}
               </p>
-              <p className="text-xs text-cocoa">
-                {new Date(session.date).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" })} • {session.startTime.slice(0, 5)} – {session.endTime.slice(0, 5)}
+              <p className="text-[11px] font-semibold text-cocoa mt-0.5">
+                {new Date(session.date).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })} • {session.startTime.slice(0, 5)} – {session.endTime.slice(0, 5)}
               </p>
             </div>
           </div>
 
           {errorMessage && (
-            <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-[#F1948A] bg-[#FCE0EA] p-4 text-xs font-bold text-[#922B21]">
+            <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#F1948A] bg-[#FCE0EA] p-3.5 sm:p-4 text-xs font-bold text-[#922B21]">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
               <span>{errorMessage}</span>
             </div>
           )}
 
           {/* Seat Quantity Selector */}
-          <div className="mt-6 rounded-2xl border border-[#E9DCD0] bg-[#FDFBF7] p-5">
+          <div className="mt-5 sm:mt-6 rounded-2xl border border-[#E9DCD0] bg-[#FDFBF7] p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <div>
-                <span className="font-display text-xl font-normal text-dark-brown block">
+                <span className="font-display text-lg sm:text-xl font-normal text-dark-brown block">
                   Select Seats
                 </span>
                 <span className="text-xs font-bold text-cocoa">
@@ -261,12 +269,12 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                 </span>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
                   disabled={quantity <= 1}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F4E8DC] text-dark-brown hover:bg-[#E9DCD0] disabled:opacity-40 transition-colors"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F4E8DC] text-dark-brown hover:bg-[#E9DCD0] active:scale-90 disabled:opacity-40 transition-all touch-manipulation"
                   aria-label="Decrease quantity"
                 >
                   <Minus className="h-4 w-4" />
@@ -278,7 +286,7 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                   type="button"
                   onClick={() => setQuantity(Math.min(maxAllowed, quantity + 1))}
                   disabled={quantity >= maxAllowed}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F4E8DC] text-dark-brown hover:bg-[#E9DCD0] disabled:opacity-40 transition-colors"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F4E8DC] text-dark-brown hover:bg-[#E9DCD0] active:scale-90 disabled:opacity-40 transition-all touch-manipulation"
                   aria-label="Increase quantity"
                 >
                   <Plus className="h-4 w-4" />
@@ -288,8 +296,8 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
           </div>
 
           {/* Contact Details */}
-          <div className="mt-6 space-y-4">
-            <h3 className="font-display text-xl font-normal text-dark-brown">
+          <div className="mt-5 sm:mt-6 space-y-4">
+            <h3 className="font-display text-lg sm:text-xl font-normal text-dark-brown">
               Participant Details
             </h3>
 
@@ -303,7 +311,7 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="e.g. Ananya Sen"
-                className="mt-1.5 w-full rounded-2xl border border-[#E9DCD0] bg-[#FAFAFA] px-4 py-3 text-sm font-semibold text-dark-brown focus:bg-white focus:border-terracotta focus:outline-none transition-colors"
+                className="mt-1.5 w-full rounded-2xl border border-[#E9DCD0] bg-[#FAFAFA] px-4 py-3.5 text-base sm:text-sm font-semibold text-dark-brown focus:bg-white focus:border-terracotta focus:outline-none transition-colors"
               />
             </div>
 
@@ -319,7 +327,7 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   placeholder="10-digit mobile number"
-                  className="mt-1.5 w-full rounded-2xl border border-[#E9DCD0] bg-[#FAFAFA] px-4 py-3 text-sm font-semibold text-dark-brown focus:bg-white focus:border-terracotta focus:outline-none transition-colors"
+                  className="mt-1.5 w-full rounded-2xl border border-[#E9DCD0] bg-[#FAFAFA] px-4 py-3.5 text-base sm:text-sm font-semibold text-dark-brown focus:bg-white focus:border-terracotta focus:outline-none transition-colors"
                 />
               </div>
 
@@ -333,7 +341,7 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="name@example.com"
-                  className="mt-1.5 w-full rounded-2xl border border-[#E9DCD0] bg-[#FAFAFA] px-4 py-3 text-sm font-semibold text-dark-brown focus:bg-white focus:border-terracotta focus:outline-none transition-colors"
+                  className="mt-1.5 w-full rounded-2xl border border-[#E9DCD0] bg-[#FAFAFA] px-4 py-3.5 text-base sm:text-sm font-semibold text-dark-brown focus:bg-white focus:border-terracotta focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -349,13 +357,13 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                   setFormData({ ...formData, specialRequirements: e.target.value })
                 }
                 placeholder="Left-handed painter, birthday celebration, seating preference, etc."
-                className="mt-1.5 w-full rounded-2xl border border-[#E9DCD0] bg-[#FAFAFA] px-4 py-3 text-sm font-semibold text-dark-brown focus:bg-white focus:border-terracotta focus:outline-none resize-none transition-colors"
+                className="mt-1.5 w-full rounded-2xl border border-[#E9DCD0] bg-[#FAFAFA] px-4 py-3.5 text-base sm:text-sm font-semibold text-dark-brown focus:bg-white focus:border-terracotta focus:outline-none resize-none transition-colors"
               />
             </div>
           </div>
 
           {/* Consents & Policy Acceptance */}
-          <div className="mt-6 space-y-3 border-t border-[#E9DCD0] pt-6">
+          <div className="mt-5 sm:mt-6 space-y-3 border-t border-[#E9DCD0] pt-5 sm:pt-6">
             <label className="flex items-start gap-3 cursor-pointer text-xs font-semibold text-cocoa">
               <input
                 type="checkbox"
@@ -387,11 +395,11 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
           </div>
 
           {/* Submit / Pay CTA */}
-          <div className="mt-8">
+          <div className="mt-6 sm:mt-8">
             <button
               type="submit"
               disabled={loading}
-              className="bh-btn-shadow flex w-full items-center justify-center gap-2 rounded-full bg-terracotta py-4 text-base font-extrabold text-white transition-all hover:bg-clay-hover hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60"
+              className="bh-btn-shadow flex w-full items-center justify-center gap-2 rounded-full bg-terracotta py-3.5 sm:py-4 text-base font-extrabold text-white transition-all hover:bg-clay-hover hover:scale-[1.01] active:scale-[0.98] disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -405,19 +413,55 @@ export function CheckoutForm({ session, experience }: CheckoutFormProps) {
                 </>
               )}
             </button>
-            <p className="mt-2.5 text-center text-xs font-semibold text-cocoa">
+            <p className="mt-2.5 text-center text-[11px] sm:text-xs font-semibold text-cocoa">
               Secured by Razorpay • UPI, Google Pay, Cards, Netbanking
             </p>
           </div>
         </form>
       </div>
 
+      {/* Mobile Fixed Bottom Pay Bar */}
+      <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E9DCD0] px-4 py-3 lg:hidden shadow-[0_-4px_16px_rgba(43,36,33,0.08)]">
+        <div className="flex items-center justify-between gap-3 max-w-lg mx-auto">
+          <div>
+            <span className="text-[10px] font-bold text-cocoa uppercase tracking-wider block">
+              {quantity} {quantity === 1 ? "Seat" : "Seats"} • Total
+            </span>
+            <span className="font-display text-xl font-normal text-dark-brown">
+              {formatAmount(totalAmountInPaise)}
+            </span>
+          </div>
+          <button
+            type="submit"
+            form="checkout-form"
+            disabled={loading}
+            className="bh-btn-shadow flex-1 max-w-[210px] flex items-center justify-center gap-1.5 rounded-full bg-terracotta py-3 px-5 text-sm font-extrabold text-white transition-all active:scale-95 disabled:opacity-60"
+          >
+            {loading ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <>
+                <CreditCard className="h-4 w-4" />
+                Pay Now
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+
       {/* Right Column: Workshop Summary Card */}
       <div className="lg:col-span-5">
         <div className="bh-shadow rounded-3xl border border-[#E9DCD0] bg-white p-6 sm:p-7 sticky top-24">
-          <h3 className="font-display text-2xl font-normal text-dark-brown mb-4">
-            Order Summary
-          </h3>
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-display text-2xl font-normal text-dark-brown">
+              Order Summary
+            </h3>
+            <img
+              src="/stickers/crayon-flower.png"
+              alt=""
+              className="h-7 w-auto object-contain -rotate-12 select-none"
+            />
+          </div>
 
           {/* Full Workshop Poster */}
           {experience.posterUrl && (

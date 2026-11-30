@@ -8,6 +8,8 @@ export const BRAND_NAME = "Clazy";
 export const BRAND_TAGLINE = "Little moments. Colourful memories.";
 export const BRAND_DESCRIPTION =
   "Discover creative experiences, meet new people and make something beautiful with your own hands.";
+export const INSTAGRAM_HANDLE = "@__clazy__";
+export const INSTAGRAM_URL = "https://www.instagram.com/__clazy__?knvt=bjRrOXZ0a2ljeTM5";
 
 // --- Booking ---
 export const DEFAULT_RESERVATION_DURATION_MINUTES = 10;

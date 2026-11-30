@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import { formatAmount } from "@/lib/utils";
-import { AvailabilityBadge } from "./AvailabilityBadge";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import { type ExperienceListItem } from "@/modules/experiences/experience-service";
 
@@ -31,27 +30,19 @@ export function WorkshopCard({ workshop }: WorkshopCardProps) {
             Clazy Workshop
           </div>
         )}
-
-        {/* Top Badges */}
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-          <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-extrabold tracking-wide text-dark-brown shadow-xs backdrop-blur-sm">
-            {workshop.city}
-          </span>
-          <AvailabilityBadge label={workshop.availabilityLabel} />
-        </div>
       </Link>
 
       {/* Clean & Minimal Content Below Poster */}
-      <div className="flex flex-1 flex-col p-5 sm:p-6 justify-between">
+      <div className="flex flex-1 flex-col p-4 sm:p-6 justify-between">
         <div>
-          <h3 className="font-display text-2xl font-normal tracking-tight text-dark-brown group-hover:text-terracotta transition-colors">
-            <Link href={checkoutHref}>
+          <h3 className="font-display text-xl sm:text-2xl font-normal tracking-tight text-dark-brown group-hover:text-terracotta transition-colors leading-snug">
+            <Link href={checkoutHref} className="hover:underline">
               {workshop.title}
             </Link>
           </h3>
 
           {/* Quick Schedule & Venue Meta */}
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-bold text-cocoa">
+          <div className="mt-2.5 sm:mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs font-bold text-cocoa">
             {workshop.nextSessionDate && (
               <div className="flex items-center gap-1.5">
                 <Calendar className="h-3.5 w-3.5 text-terracotta shrink-0" />
@@ -69,30 +60,30 @@ export function WorkshopCard({ workshop }: WorkshopCardProps) {
             {workshop.venueName && (
               <div className="flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5 text-terracotta shrink-0" />
-                <span className="truncate">{workshop.venueName}</span>
+                <span className="truncate max-w-[200px] sm:max-w-none">{workshop.venueName}, {workshop.city}</span>
               </div>
             )}
           </div>
         </div>
 
         {/* Price & Book CTA */}
-        <div className="mt-5 flex items-center justify-between border-t border-[#E9DCD0] pt-4">
+        <div className="mt-4 sm:mt-5 flex items-center justify-between border-t border-[#E9DCD0] pt-3.5 sm:pt-4">
           <div>
-            <span className="text-[11px] font-bold text-cocoa block uppercase tracking-wider">Pass</span>
-            <span className="font-display text-2xl font-normal text-dark-brown">
+            <span className="text-[10px] sm:text-[11px] font-bold text-cocoa block uppercase tracking-wider">Pass</span>
+            <span className="font-display text-xl sm:text-2xl font-normal text-dark-brown">
               {formatAmount(workshop.priceInPaise)}
-              <span className="font-sans text-xs font-bold text-cocoa"> /person</span>
+              <span className="font-sans text-[11px] sm:text-xs font-bold text-cocoa"> /person</span>
             </span>
           </div>
 
           {isSoldOut ? (
-            <span className="inline-flex items-center rounded-full bg-[#F4E8DC] px-5 py-2.5 text-xs font-extrabold text-cocoa cursor-not-allowed">
+            <span className="inline-flex items-center rounded-full bg-[#F4E8DC] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-extrabold text-cocoa cursor-not-allowed">
               Sold Out
             </span>
           ) : (
             <Link
               href={checkoutHref}
-              className="bh-btn-shadow inline-flex items-center gap-1.5 rounded-full bg-terracotta px-6 py-2.5 text-sm font-extrabold tracking-wide text-white transition-all hover:bg-clay-hover hover:scale-[1.02] active:scale-[0.98]"
+              className="bh-btn-shadow inline-flex items-center justify-center gap-1.5 rounded-full bg-terracotta px-5 py-2.5 sm:px-6 sm:py-2.5 min-h-[42px] text-xs sm:text-sm font-extrabold tracking-wide text-white transition-all hover:bg-clay-hover hover:scale-[1.02] active:scale-95"
             >
               Book Now
               <ArrowRight className="h-4 w-4" />

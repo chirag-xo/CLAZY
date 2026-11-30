@@ -25,7 +25,7 @@ export function WorkshopGallery({ initialWorkshops }: WorkshopGalleryProps) {
   return (
     <div id="workshops" className="scroll-mt-20">
       {/* City Filter Pills */}
-      <div className="mb-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+      <div className="mb-8 sm:mb-10 flex items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar py-1.5 -mx-4 px-4 sm:mx-0 sm:px-0">
         {CITIES.map((city) => {
           const isActive = selectedCity === city;
           return (
@@ -33,9 +33,9 @@ export function WorkshopGallery({ initialWorkshops }: WorkshopGalleryProps) {
               key={city}
               type="button"
               onClick={() => setSelectedCity(city)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-extrabold transition-all duration-150 ${
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 sm:px-5 sm:py-2 text-xs sm:text-sm font-extrabold transition-all duration-150 active:scale-95 whitespace-nowrap ${
                 isActive
-                  ? "bg-dark-brown text-white shadow-sm scale-105"
+                  ? "bg-dark-brown text-white shadow-sm scale-[1.02]"
                   : "bg-[#F4E8DC] text-dark-brown hover:bg-[#E9DCD0]"
               }`}
             >

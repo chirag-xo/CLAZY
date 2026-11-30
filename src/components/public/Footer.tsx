@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { BRAND_NAME, BRAND_TAGLINE } from "@/config/constants";
+import { BRAND_NAME, BRAND_TAGLINE, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/config/constants";
 import { Phone, MapPin, Heart } from "lucide-react";
 
 function InstagramIcon({ className }: { className?: string }) {
@@ -24,42 +24,54 @@ function InstagramIcon({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#E9DCD0] bg-white text-dark-brown">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+    <footer className="relative border-t border-[#E9DCD0] bg-white text-dark-brown overflow-hidden">
+      <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16 z-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4 lg:gap-12">
           {/* Brand Info */}
           <div className="md:col-span-2">
-            <Link href="/" className="inline-block">
-              <Image
-                src="/clazy-logo.png"
-                alt={BRAND_NAME}
-                width={130}
-                height={40}
-                className="h-9 w-auto object-contain mb-3"
-              />
-            </Link>
+            <div className="relative inline-block mb-3">
+              {/* Flying bee over footer logo */}
+              <div className="pointer-events-none absolute -top-3.5 -right-3 rotate-12 select-none z-10">
+                <Image
+                  src="/stickers/crayon-bee.png"
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-6 w-auto object-contain drop-shadow-2xs"
+                />
+              </div>
+
+              <Link href="/" className="inline-block">
+                <Image
+                  src="/logo.png"
+                  alt={BRAND_NAME}
+                  width={130}
+                  height={40}
+                  className="h-9 w-auto object-contain"
+                />
+              </Link>
+            </div>
             <p className="font-handwritten text-2xl text-terracotta">
               {BRAND_TAGLINE}
             </p>
             <p className="mt-3 max-w-md text-sm font-medium leading-relaxed text-cocoa">
               Guided clay painting experiences at beautiful cafés across Haridwar, Dehradun, and Rishikesh. Relax, paint, sip coffee, and connect.
             </p>
-            <div className="mt-5 flex items-center gap-4 text-terracotta">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-4 text-terracotta">
               <a
-                href="https://instagram.com/clazy.in"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 text-xs font-bold text-dark-brown hover:text-terracotta transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#F4E8DC] px-4 py-2 text-xs font-bold text-dark-brown hover:text-terracotta hover:bg-[#E9DCD0] transition-all active:scale-95 touch-manipulation"
               >
                 <InstagramIcon className="h-4 w-4 text-terracotta" />
-                @clazy.in
+                {INSTAGRAM_HANDLE}
               </a>
-              <span className="text-[#E9DCD0]">•</span>
               <a
                 href="https://wa.me/919876543210"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 text-xs font-bold text-dark-brown hover:text-terracotta transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#F4E8DC] px-4 py-2 text-xs font-bold text-dark-brown hover:text-terracotta hover:bg-[#E9DCD0] transition-all active:scale-95 touch-manipulation"
               >
                 <Phone className="h-4 w-4 text-terracotta" />
                 WhatsApp
