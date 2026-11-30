@@ -24,20 +24,20 @@ export default async function HomePage() {
           <div className="pointer-events-none absolute top-12 right-12 -z-10 h-52 w-52 rounded-full bg-[#FFF1CC]/40 blur-3xl" />
           <div className="pointer-events-none absolute top-16 left-10 -z-10 h-44 w-44 rounded-full bg-[#E1EEFA]/30 blur-3xl" />
 
-          {/* CRAYON DRAWINGS: Hero Area (All distinct, spaced evenly) */}
-          {/* Floating Crayon Rainbow (Left of headline) */}
-          <div className="pointer-events-none absolute left-2 sm:left-10 lg:left-24 top-2 sm:top-8 -rotate-12 select-none z-10">
+          {/* CRAYON DRAWINGS: Hero Area (Subtle on mobile, spaced on desktop) */}
+          {/* Floating Crayon Rainbow (Left of headline - iconic touch retained on mobile) */}
+          <div className="pointer-events-none absolute left-1 sm:left-10 lg:left-24 top-1 sm:top-8 -rotate-12 select-none z-10">
             <Image
               src="/stickers/crayon-rainbow.png"
               alt=""
               width={130}
               height={100}
-              className="h-10 w-auto sm:h-20 lg:h-24 object-contain drop-shadow-2xs opacity-95"
+              className="h-7 w-auto sm:h-20 lg:h-24 object-contain drop-shadow-2xs opacity-90"
             />
           </div>
 
-          {/* Floating Crayon Pink Flower (Right of headline) */}
-          <div className="pointer-events-none absolute right-2 sm:right-12 lg:right-28 top-2 sm:top-6 rotate-12 select-none z-10">
+          {/* Floating Crayon Pink Flower (Right of headline - desktop only) */}
+          <div className="pointer-events-none absolute right-2 sm:right-12 lg:right-28 top-2 sm:top-6 rotate-12 select-none z-10 hidden sm:block">
             <Image
               src="/stickers/crayon-pink-flower.png"
               alt=""
@@ -47,8 +47,8 @@ export default async function HomePage() {
             />
           </div>
 
-          {/* Floating Crayon Green Dinosaur (Bottom Left of hero) */}
-          <div className="pointer-events-none absolute left-2 sm:left-[14%] bottom-2 sm:bottom-6 rotate-6 select-none opacity-95 z-10">
+          {/* Floating Crayon Green Dinosaur (Bottom Left of hero - desktop only) */}
+          <div className="pointer-events-none absolute left-2 sm:left-[14%] bottom-2 sm:bottom-6 rotate-6 select-none opacity-95 z-10 hidden sm:block">
             <Image
               src="/stickers/crayon-green-dino.png"
               alt=""
@@ -58,8 +58,8 @@ export default async function HomePage() {
             />
           </div>
 
-          {/* Floating Crayon Pink Heart (Bottom Right of hero) */}
-          <div className="pointer-events-none absolute right-2 sm:right-[14%] bottom-2 sm:bottom-6 -rotate-6 select-none opacity-95 z-10">
+          {/* Floating Crayon Pink Heart (Bottom Right of hero - desktop only) */}
+          <div className="pointer-events-none absolute right-2 sm:right-[14%] bottom-2 sm:bottom-6 -rotate-6 select-none opacity-95 z-10 hidden sm:block">
             <Image
               src="/stickers/crayon-pink-heart.png"
               alt=""
@@ -102,9 +102,9 @@ export default async function HomePage() {
 
         {/* ================= WORKSHOPS DIRECT SECTION ================= */}
         <section className="relative mx-auto max-w-6xl px-4 pb-14 sm:pb-20 sm:px-6">
-          {/* CRAYON DRAWINGS: Distinct items scattered alongside Workshops Section */}
+          {/* CRAYON DRAWINGS: Distinct items scattered alongside Workshops Section (hidden on mobile to prevent clutter) */}
           {/* Left margin (upper): Cute Purple Dinosaur */}
-          <div className="pointer-events-none absolute -left-2 sm:left-2 lg:-left-6 top-6 sm:top-10 rotate-6 select-none opacity-95 z-10">
+          <div className="pointer-events-none absolute -left-2 sm:left-2 lg:-left-6 top-6 sm:top-10 rotate-6 select-none opacity-95 z-10 hidden sm:block">
             <Image
               src="/stickers/crayon-purple-dino.png"
               alt=""
@@ -115,7 +115,7 @@ export default async function HomePage() {
           </div>
 
           {/* Right margin (upper): Crayon Strawberry */}
-          <div className="pointer-events-none absolute -right-1 sm:right-2 lg:-right-4 top-14 sm:top-20 -rotate-12 select-none opacity-95 z-10">
+          <div className="pointer-events-none absolute -right-1 sm:right-2 lg:-right-4 top-14 sm:top-20 -rotate-12 select-none opacity-95 z-10 hidden sm:block">
             <Image
               src="/stickers/crayon-strawberry.png"
               alt=""
@@ -126,7 +126,7 @@ export default async function HomePage() {
           </div>
 
           {/* Mid-Left: Crayon Blue Flower */}
-          <div className="pointer-events-none absolute left-2 sm:-left-4 lg:-left-8 top-1/2 -translate-y-1/2 -rotate-12 select-none opacity-90 z-10">
+          <div className="pointer-events-none absolute left-2 sm:-left-4 lg:-left-8 top-1/2 -translate-y-1/2 -rotate-12 select-none opacity-90 z-10 hidden sm:block">
             <Image
               src="/stickers/crayon-blue-flower.png"
               alt=""
@@ -137,7 +137,7 @@ export default async function HomePage() {
           </div>
 
           {/* Mid-Right: Flying Crayon Bee */}
-          <div className="pointer-events-none absolute right-1 sm:-right-4 lg:-right-6 top-1/2 -translate-y-1/2 rotate-12 select-none opacity-95 z-10">
+          <div className="pointer-events-none absolute right-1 sm:-right-4 lg:-right-6 top-1/2 -translate-y-1/2 rotate-12 select-none opacity-95 z-10 hidden sm:block">
             <Image
               src="/stickers/crayon-bee.png"
               alt=""
@@ -148,7 +148,7 @@ export default async function HomePage() {
           </div>
 
           {/* Bottom Right: Crayon Pink Flower */}
-          <div className="pointer-events-none absolute right-2 sm:right-6 lg:-right-4 bottom-12 rotate-12 select-none opacity-95 z-10">
+          <div className="pointer-events-none absolute right-2 sm:right-6 lg:-right-4 bottom-12 rotate-12 select-none opacity-95 z-10 hidden sm:block">
             <Image
               src="/stickers/crayon-pink-flower.png"
               alt=""
@@ -159,7 +159,7 @@ export default async function HomePage() {
           </div>
 
           {/* Bottom Left: Crayon Purple Flower */}
-          <div className="pointer-events-none absolute left-2 sm:left-6 lg:-left-4 bottom-16 -rotate-12 select-none opacity-95 z-10">
+          <div className="pointer-events-none absolute left-2 sm:left-6 lg:-left-4 bottom-16 -rotate-12 select-none opacity-95 z-10 hidden sm:block">
             <Image
               src="/stickers/crayon-flower.png"
               alt=""
@@ -170,7 +170,7 @@ export default async function HomePage() {
           </div>
 
           {/* Bottom Center: Crayon Pink Heart */}
-          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 -bottom-5 rotate-6 select-none opacity-90 z-10">
+          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 -bottom-5 rotate-6 select-none opacity-90 z-10 hidden sm:block">
             <Image
               src="/stickers/crayon-pink-heart.png"
               alt=""

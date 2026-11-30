@@ -7,8 +7,8 @@ export function Header() {
   return (
     <header className="relative w-full bg-white overflow-hidden">
       <div className="relative mx-auto flex max-w-5xl items-center justify-center px-4 pt-6 pb-2 sm:pt-8 sm:pb-3">
-        {/* Far Left: Crayon Purple Flower */}
-        <div className="pointer-events-none absolute left-3 sm:left-10 md:left-20 top-2 sm:top-4 -rotate-12 select-none z-10">
+        {/* Far Left: Crayon Purple Flower (hidden on mobile to prevent clutter) */}
+        <div className="pointer-events-none absolute left-3 sm:left-10 md:left-20 top-2 sm:top-4 -rotate-12 select-none z-10 hidden sm:block">
           <Image
             src="/stickers/crayon-flower.png"
             alt=""
@@ -46,8 +46,8 @@ export function Header() {
           </Link>
         </div>
 
-        {/* Far Right: Crayon Strawberry */}
-        <div className="pointer-events-none absolute right-3 sm:right-10 md:right-20 top-2 sm:top-4 rotate-12 select-none z-10">
+        {/* Far Right: Crayon Strawberry (hidden on mobile to prevent clutter) */}
+        <div className="pointer-events-none absolute right-3 sm:right-10 md:right-20 top-2 sm:top-4 rotate-12 select-none z-10 hidden sm:block">
           <Image
             src="/stickers/crayon-strawberry.png"
             alt=""
